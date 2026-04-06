@@ -1,0 +1,136 @@
+╔══════════════════════════════════════════════════════════════╗
+║           BANKING AI AGENT — GUIA RÁPIDO DE INÍCIO           ║
+╚══════════════════════════════════════════════════════════════╝
+
+Leia este arquivo primeiro. Ele é o mapa do projeto.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ ESTRUTURA DO PROJETO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+banking-agent/
+│
+├── 📋 INICIO_AQUI.txt          ← você está aqui
+├── 📋 GUIA_DIA_1.txt           ← RAG funcionando localmente
+├── 📋 GUIA_DIA_2.txt           ← Docker + WhatsApp Twilio
+├── 📋 GUIA_DIA_3.txt           ← Evoluir o agente LangGraph
+├── 📋 GUIA_DIA_4.txt           ← Deploy Railway + portfólio
+│
+├── app/
+│   ├── agent/graph.py          ← Agente LangGraph (núcleo da IA)
+│   ├── rag/ingestor.py         ← Indexa documentos no ChromaDB
+│   ├── rag/retriever.py        ← Busca contexto por similaridade
+│   ├── api/routes.py           ← API REST (/chat, /health)
+│   ├── api/webhook.py          ← Webhook WhatsApp (Twilio)
+│   └── main.py                 ← Entry point FastAPI
+│
+├── data/docs/                  ← Coloque seus documentos aqui
+│   ├── faq_pix.txt             ← FAQ Pix (exemplo)
+│   └── tarifas.txt             ← Tabela de tarifas (exemplo)
+│
+├── scripts/ingest.py           ← Indexa data/docs/ no ChromaDB
+├── tests/                      ← Testes automatizados
+│
+├── .env.example                ← Modelo de variáveis de ambiente
+├── docker-compose.yml          ← Sobe API + Redis
+├── Dockerfile                  ← Imagem da API
+└── requirements.txt            ← Dependências Python
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ O QUE O PROJETO FAZ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Usuário manda mensagem no WhatsApp
+           ↓
+     Twilio recebe e envia para
+     POST /webhook/whatsapp
+           ↓
+   FastAPI processa a requisição
+           ↓
+   Redis verifica histórico da sessão
+   (session_id = número do WhatsApp)
+           ↓
+       LangGraph Agent
+         ├─ [classify] → precisa de RAG?
+         ├─ [answer]   → LLM gera resposta
+         └─ [validate] → garante resposta útil
+           ↓
+   ChromaDB busca contexto nos documentos
+           ↓
+   Redis salva histórico atualizado
+           ↓
+   Twilio envia resposta de volta
+           ↓
+Usuário recebe resposta no WhatsApp ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ CRONOGRAMA DOS 4 DIAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DIA 1 — RAG local funcionando
+  [ ] Python .venv criado e dependências instaladas
+  [ ] Arquivo .env configurado com OPENAI_API_KEY
+  [ ] python scripts/ingest.py rodou com sucesso
+  [ ] Redis subiu via Docker
+  [ ] API rodando em localhost:8000
+  [ ] Primeiro /chat respondeu corretamente
+
+DIA 2 — Docker + WhatsApp
+  [ ] Conta Twilio criada (gratuita)
+  [ ] Entrou no sandbox do WhatsApp
+  [ ] ngrok instalado e autenticado
+  [ ] docker-compose up --build funcionando
+  [ ] Webhook configurado no Twilio
+  [ ] Respondeu pelo WhatsApp de verdade
+
+DIA 3 — Evoluir o agente
+  [ ] Novos documentos adicionados em data/docs/
+  [ ] Re-ingestão rodou com sucesso
+  [ ] Classificação de intenções melhorada
+  [ ] Nó de validação adicionado ao grafo
+  [ ] pytest tests/ -v → todos PASSED
+
+DIA 4 — Deploy + portfólio
+  [ ] Repositório criado no GitHub (público)
+  [ ] Código enviado com git push
+  [ ] Projeto criado no Railway
+  [ ] Redis adicionado no Railway
+  [ ] Variáveis de ambiente configuradas
+  [ ] Ingestão rodada em produção
+  [ ] URL pública funcionando
+  [ ] Webhook Twilio apontando para Railway
+  [ ] WhatsApp funcionando sem ngrok
+  [ ] Prints/vídeo de evidência capturados
+  [ ] README final publicado
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ LINKS ÚTEIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OpenAI API Keys:      https://platform.openai.com/api-keys
+Twilio Console:       https://console.twilio.com
+ngrok Dashboard:      https://dashboard.ngrok.com
+Railway:              https://railway.app
+LangGraph Docs:       https://langchain-ai.github.io/langgraph/
+ChromaDB Docs:        https://docs.trychroma.com
+FastAPI Docs:         https://fastapi.tiangolo.com
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ CUSTOS ESTIMADOS (4 dias de desenvolvimento)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OpenAI (embeddings + LLM):  ~$1 a $3 no total
+Twilio Sandbox:              Gratuito
+ngrok (plano free):          Gratuito
+Railway (plano free):        Gratuito ($5 de crédito/mês)
+
+Custo total estimado: menos de $5
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Comece pelo GUIA_DIA_1.txt → Boa sorte! 🚀
